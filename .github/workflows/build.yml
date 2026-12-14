@@ -1,0 +1,79 @@
+name: Build launcher and installer
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.5.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the launcher version
+        id: ver
+        run: |
+          v=$(sed -n 's/^const VERSION := "\(.*\)"/\1/p' launcher/app/version.gd)
+          test -n "$v"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Install Godot, export templates and NSIS
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq nsis unzip
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSLo godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -sSLo templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          tdir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$tdir" && unzip -q templates.tpz -d /tmp/tpl && mv /tmp/tpl/templates/* "$tdir/"
+
+      - name: Stamp the version into the exe metadata
+        run: |
+          v="${{ steps.ver.outputs.version }}.0"
+          sed -i "s/^application\/file_version=.*/application\/file_version=\"$v\"/; s/^application\/product_version=.*/application\/product_version=\"$v\"/" launcher/export_presets.cfg
+          sed -i "s/^config\/version=.*/config\/version=\"${{ steps.ver.outputs.version }}\"/" launcher/project.godot
+
+      - name: Export the launcher
+        run: |
+          mkdir -p launcher/build
+          godot --headless --path launcher --import
+          godot --headless --path launcher --export-release "Windows Desktop" build/GameLauncher.exe
+          test -s launcher/build/GameLauncher.exe
+
+      - name: Build the installer
+        working-directory: installer
+        run: |
+          makensis -V3 -DVERSION=${{ steps.ver.outputs.version }} \
+            -DLAUNCHER=../launcher/build/GameLauncher.exe \
+            -DOUT_FILE=../launcher/build/GameLauncherSetup.exe launcher.nsi
+          test -s ../launcher/build/GameLauncherSetup.exe
+
+      - name: Upload the unsigned build
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-launcher-${{ steps.ver.outputs.version }}
+          path: |
+            launcher/build/GameLauncher.exe
+            launcher/build/GameLauncherSetup.exe
+          if-no-files-found: error
+
+      # Signing (added once SignPath Foundation accepts the project):
+      # - uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      #     organization-id: <from SignPath>
+      #     project-slug: game-launch
+      #     signing-policy-slug: release-signing
+      #     github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      #     wait-for-completion: true
+      #     output-artifact-directory: signed
