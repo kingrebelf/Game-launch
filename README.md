@@ -38,7 +38,9 @@ makensis -DVERSION=2.0.0 -DLAUNCHER=../launcher/build/GameLauncher.exe \
 ```
 
 Every push is built the same way by GitHub Actions (`.github/workflows/build.yml`), and
-the build's exe and installer are attached to the run.
+the build's exe and installer are attached to the run. When `launcher/app/version.gd` on
+`main` names a version that has no release yet, the build publishes it as release
+`v<version>`.
 
 `python tools/make_art.py` redraws the launcher's icon and installer pictures.
 
