@@ -8,6 +8,12 @@ The launcher has no game built in. The store server it talks to names the game a
 it: its name, colours, fonts, signs and pictures all come from the server's feed (see
 [Theming](#theming)), so one launcher serves any game.
 
+## Download
+
+Get `GameLauncherSetup.exe` from the [latest release](https://github.com/kingrebelf/Game-launch/releases/latest).
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/) (see the [code signing policy](CODE_SIGNING_POLICY.md)).
+
 ## What it does
 
 - Signs the player in with Google, through the store server.
