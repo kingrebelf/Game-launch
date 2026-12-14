@@ -13,7 +13,8 @@ it: its name, colours, fonts, signs and pictures all come from the server's feed
 - Signs the player in with Google, through the store server.
 - Downloads the game in content-defined chunks, resumes broken downloads, checks every
   chunk's hash, and only swaps in an update once all of it is verified.
-- Shows the latest build, patch notes, news and deals from the server's feed.
+- Shows the latest build, patch notes, news and deals from the server's feed. A feed with
+  `"free": true` never offers to sell the game.
 - Lets players send a bug report (with the game's latest logs) from inside the launcher.
 - Updates itself: a newer launcher from the feed is downloaded as a resource pack and
   loaded on the next start.

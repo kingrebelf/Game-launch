@@ -137,6 +137,11 @@ func _fit_window() -> void:
 	w.min_size = Vector2i(960, 570)
 
 
+## The game is free to play (the feed's "free"): never offer to buy it.
+func _free() -> bool:
+	return bool(store.feed.get("free", false))
+
+
 ## The game's name for the signs, or the publisher's until the feed names the game.
 func _title_text() -> String:
 	return Brand.up("title") if String(Brand.game.name) != "" else Brand.PUBLISHER.to_upper()
@@ -992,6 +997,8 @@ func _state() -> Array:
 		return ["SIGN IN TO INSTALL", "WITH YOUR GOOGLE ACCOUNT", true, store.reached, "sign_in"]
 	if not store.me_known:
 		return ["CHECKING ACCOUNT…", "", false, false, ""]
+	if not store.owns and _free():
+		return ["CHECKING ACCOUNT…", "", false, false, ""]
 	if not store.owns:
 		return ["GET " + Brand.game_name().to_upper(), String(store.feed.get("price_text", "GET IT ON THE STORE")), true, true, "buy"]
 	if _latest_version() == "":
@@ -1089,7 +1096,7 @@ func _idle_status() -> String:
 		return "CONNECTING…"
 	if not store.signed_in():
 		return "SIGN IN TO DOWNLOAD"
-	if store.me_known and not store.owns:
+	if store.me_known and not store.owns and not _free():
 		return "NOT ON THIS ACCOUNT YET"
 	if _latest_version() == "":
 		return "THE FIRST BUILD IS ON ITS WAY"
@@ -1106,8 +1113,11 @@ func _idle_detail() -> String:
 	if not store.reached:
 		return store.feed_error
 	if not store.signed_in():
-		return "Your copy follows your Google account to any PC."
+		return "%s is free to play. Sign in with Google to install it." % Brand.game_name() if _free() \
+			else "Your copy follows your Google account to any PC."
 	if store.me_known and not store.owns:
+		if _free():
+			return "%s is free: your account is still being set up. Give it a moment." % Brand.game_name()
 		return "%s doesn't have %s yet. Just got it? Give it a moment, then come back here." % [store.email, Brand.game_name()]
 	if _latest_version() == "":
 		return "The build is being loaded on now. This page checks every 30 seconds."
@@ -1134,7 +1144,8 @@ func _download() -> void:
 		match String(d.get("why", "")):
 			"not_owned":
 				store.owns = false
-				toast("This account doesn't have %s yet." % Brand.game_name(), false)
+				toast("Your account is still being set up. Try again in a moment." if _free()
+					else "This account doesn't have %s yet." % Brand.game_name(), false)
 			"sign_in":
 				toast("Sign in with Google first.", false)
 			_:
