@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # a v* tag publishes a GitHub release with the exe and installer
 
 env:
   GODOT_VERSION: "4.5.1"
@@ -35,6 +35,10 @@ jobs:
           unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
           tdir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           mkdir -p "$tdir" && unzip -q templates.tpz -d /tmp/tpl && mv /tmp/tpl/templates/* "$tdir/"
+
+      - name: A release tag must match the launcher version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "${GITHUB_REF_NAME#v}" = "${{ steps.ver.outputs.version }}"
 
       - name: Stamp the version into the exe metadata
         run: |
@@ -66,6 +70,15 @@ jobs:
             launcher/build/GameLauncher.exe
             launcher/build/GameLauncherSetup.exe
           if-no-files-found: error
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Launcher $GITHUB_REF_NAME" \
+            --notes "Built from $GITHUB_SHA by this repository's GitHub Actions." \
+            launcher/build/GameLauncherSetup.exe launcher/build/GameLauncher.exe
 
       # Signing (added once SignPath Foundation accepts the project):
       # - uses: signpath/github-action-submit-signing-request@v1
