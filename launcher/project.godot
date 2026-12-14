@@ -1,0 +1,45 @@
+; Engine configuration file.
+; Autbot Games Launcher: installs, updates and starts a game from the store's feed, with
+; its deals, news and patch notes.
+
+config_version=5
+
+[application]
+
+config/name="Autbot Games Launcher"
+config/description="Installs, updates and launches Autbot Games titles."
+config/version="2.0.0"
+run/main_scene="res://boot.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Autbot Games Launcher"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.043, 0.043, 0.039, 1)
+config/icon="res://icon.png"
+config/windows_native_icon="res://icon.ico"
+run/low_processor_mode=true
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=760
+window/size/borderless=true
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/energy_saving/keep_screen_on=false
+
+[gui]
+
+theme/custom_font="res://fonts/BarlowSemiCondensed-Medium.ttf"
+theme/default_font_antialiasing=1
+theme/default_font_subpixel_positioning=2
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=false
+2d/snap/snap_2d_transforms_to_pixel=false
+environment/defaults/default_clear_color=Color(0.043, 0.043, 0.039, 1)

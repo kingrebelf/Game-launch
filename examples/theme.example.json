@@ -1,0 +1,27 @@
+{
+  "game": {
+    "name": "Sample Game",
+    "short": "SG",
+    "user_dir": "Sample Game",
+    "folder": "Sample Game",
+    "log_prefix": "sample_game"
+  },
+  "theme": {
+    "text": {
+      "plaque": "{publisher}  ·  EST. 2026",
+      "tagline": "THE SEQUEL",
+      "pitch": "One line on what the game is.",
+      "deals_title": "SHOP DEALS",
+      "news_title": "THE DISPATCH",
+      "kind_skin": "WEAPON SKIN",
+      "kind_default": "ITEM"
+    },
+    "ticker": ["DOUBLE REWARDS THIS WEEKEND", "NEW MAP OUT NOW"],
+    "colors": {"ACCENT": "e85d75", "ACCENT_CORE": "ffe0e6", "ACCENT2": "f5c542", "ACCENT2_CORE": "fff3cc"},
+    "fonts": {"F_HEAD": "BebasNeue", "F_NOTE": "Barlow"},
+    "title_dead": [],
+    "tagline_dead": [],
+    "flicker": false,
+    "paper": false
+  }
+}
