@@ -1,6 +1,6 @@
 extends Node
 ## The launcher's line to the store server: the home page's feed (patch notes, news,
-## deals, and the game's name and theme), the player's account and Google sign-in, and
+## deals, and the game's name and theme), the player's account and sign-in, and
 ## the download links.
 ##
 ## The account is the game's: once the feed names the game's user folder (game.user_dir),
@@ -29,7 +29,7 @@ var banned := ""
 var owns := false
 var admin := false
 var me_known := false  ## the server has said who this is (owns/admin are real)
-var google := false
+var signin := false
 var reached := false  ## the server answered (feed or config)
 var feed := {}
 var feed_error := ""
@@ -103,7 +103,7 @@ func refresh() -> void:
 	_call("GET", "/store/config", {}, func(code: int, d: Dictionary) -> void:
 		if code == 200:
 			reached = true
-			google = bool(d.get("google", false))
+			signin = bool(d.get("google", false))
 		account_changed.emit())
 	refresh_feed()
 	if token != "":

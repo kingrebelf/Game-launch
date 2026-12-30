@@ -16,7 +16,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 
 ## What it does
 
-- Signs the player in with Google, through the store server.
+- Signs the player in, on the store server's own page in the browser.
 - Downloads the game in content-defined chunks, resumes broken downloads, checks every
   chunk's hash, and only swaps in an update once all of it is verified.
 - Shows the latest build, patch notes, news and deals from the server's feed. A feed with
@@ -83,8 +83,8 @@ paths and deal `keys`.
 ## Server
 
 The launcher talks to the URL in `launcher/app/brand.gd` (`STORE_URL`), or the one given
-with `--store=URL`: `GET /store/config`, `GET /launcher/feed`, `GET /launcher/me`, Google
-sign-in under `/auth/google/`, `POST /launcher/download` for a build's manifest and signed
+with `--store=URL`: `GET /store/config`, `GET /launcher/feed`, `GET /launcher/me`, sign-in
+under `/auth/google/` (a name from when it was Google's; any sign-in page works), `POST /launcher/download` for a build's manifest and signed
 chunk links, and `POST /reports` for bug reports.
 
 ## Code signing
