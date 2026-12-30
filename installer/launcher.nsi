@@ -64,7 +64,7 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${PUBLISHER}"
 !define MUI_BGCOLOR "161718"
 !define MUI_TEXTCOLOR "E6DCC3"
 !define MUI_WELCOMEPAGE_TITLE "Welcome"
-!define MUI_WELCOMEPAGE_TEXT "This puts the ${APP_NAME} on your PC.$\r$\n$\r$\nThe launcher signs you in with Google, downloads the game and keeps it up to date, with the news, deals and every build's patch notes on its front page.$\r$\n$\r$\nClick Next to continue."
+!define MUI_WELCOMEPAGE_TEXT "This puts the ${APP_NAME} on your PC.$\r$\n$\r$\nThe launcher signs you in, downloads the game and keeps it up to date, with the news, deals and every build's patch notes on its front page.$\r$\n$\r$\nClick Next to continue."
 !define MUI_FINISHPAGE_TITLE "All set"
 !define MUI_FINISHPAGE_TEXT "The launcher is installed. Start it, sign in, and it fetches the game."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_EXE}"
@@ -72,7 +72,7 @@ VIAddVersionKey "LegalCopyright" "© 2026 ${PUBLISHER}"
 !define MUI_FINISHPAGE_SHOWREADME ""
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "Put a shortcut on the desktop"
 !define MUI_FINISHPAGE_SHOWREADME_FUNCTION DesktopShortcut
-!define MUI_UNCONFIRMPAGE_TEXT_TOP "The launcher will be removed from your PC. Your account and everything you own stay with your Google account."
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "The launcher will be removed from your PC. Your account and everything you own stay with your account."
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY

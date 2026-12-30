@@ -992,9 +992,9 @@ func _state() -> Array:
 			return ["UPDATE", "v%s  ·  %s" % [_latest_version(), Pal.size_text(_update_size())], true, true, "download"]
 		return ["PLAY", "", true, true, "play"]
 	if store.signing_in():
-		return ["WAITING ON GOOGLE…", "FINISH SIGNING IN IN YOUR BROWSER", false, true, "reopen"]
+		return ["WAITING ON YOUR SIGN-IN…", "FINISH SIGNING IN IN YOUR BROWSER", false, true, "reopen"]
 	if not store.signed_in():
-		return ["SIGN IN TO INSTALL", "WITH YOUR GOOGLE ACCOUNT", true, store.reached, "sign_in"]
+		return ["SIGN IN TO INSTALL", "OR MAKE A FREE ACCOUNT", true, store.reached, "sign_in"]
 	if not store.me_known:
 		return ["CHECKING ACCOUNT…", "", false, false, ""]
 	if not store.owns and _free():
@@ -1113,8 +1113,8 @@ func _idle_detail() -> String:
 	if not store.reached:
 		return store.feed_error
 	if not store.signed_in():
-		return "%s is free to play. Sign in with Google to install it." % Brand.game_name() if _free() \
-			else "Your copy follows your Google account to any PC."
+		return "%s is free to play. Sign in to install it." % Brand.game_name() if _free() \
+			else "Your copy follows your account to any PC."
 	if store.me_known and not store.owns:
 		if _free():
 			return "%s is free: your account is still being set up. Give it a moment." % Brand.game_name()
@@ -1147,7 +1147,7 @@ func _download() -> void:
 				toast("Your account is still being set up. Try again in a moment." if _free()
 					else "This account doesn't have %s yet." % Brand.game_name(), false)
 			"sign_in":
-				toast("Sign in with Google first.", false)
+				toast("Sign in first.", false)
 			_:
 				toast(String(d.get("error", "Can't reach the download server. Check your connection.")), false)
 		_refresh_dock())
@@ -1298,7 +1298,7 @@ func _on_chip_menu(id: int) -> void:
 	elif id == 1:
 		store.open_page(store.url + "/support")
 	elif id == 2:
-		_confirm("SIGN OUT?", "This PC forgets your account, in the launcher and in the game. What you own stays with your Google account.",
+		_confirm("SIGN OUT?", "This PC forgets your account, in the launcher and in the game. What you own stays with your account.",
 			"SIGN OUT", func(): store.sign_out())
 
 

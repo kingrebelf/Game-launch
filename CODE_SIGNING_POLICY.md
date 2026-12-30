@@ -24,7 +24,7 @@ that server hands out. It does this to:
 
 - fetch news, patch notes, deals, the game's look and the newest game and launcher
   versions while it runs;
-- sign the player in with Google when the player chooses to sign in;
+- sign the player in through the store server when the player chooses to sign in;
 - download the game and launcher updates;
 - send a bug report, only when the player writes and sends one.
 

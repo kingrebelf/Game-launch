@@ -105,7 +105,7 @@ func _run() -> void:
 	await _shot("01_home_signed_out")
 	main._on_action()  # SIGN IN
 	await _wait(0.6)
-	await _shot("02_waiting_on_google")
+	await _shot("02_waiting_on_sign_in")
 	await _until(func(): return store.signed_in() and store.me_known, 15)
 	await _wait(1.0)
 	await _shot("03_ready_to_install")
